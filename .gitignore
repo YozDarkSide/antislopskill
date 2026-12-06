@@ -1,0 +1,22 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# JS / Build caches
+node_modules/
+.eslintcache
+.parcel-cache/
+.turbo/
+.next/
+dist/
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
