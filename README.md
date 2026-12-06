@@ -35,7 +35,7 @@ Agen wajib membangun tampilan dari nol berdasarkan kebutuhan nyata pengguna, buk
 - **Sederhana dan tenang**: utamakan ruang kosong yang lega, hierarki ukuran huruf yang jelas, dan alur kerja yang langsung masuk akal.
 - **Batasi palet dan komponen**: cukup 1 warna latar, 1 warna permukaan kartu, 1 warna teks utama, 1 teks sekunder, dan 1 warna aksen.
 - **Hanya bangun yang diminta**: tidak boleh menyelipkan badge hiasan, angka metrik fiktif, kartu fitur tambahan, atau animasi ramai yang tidak pernah diminta pengguna.
-- **Alur kerja desain** (detail ada di [anti-slop/references/design-rules.md](anti-slop/references/design-rules.md)):
+- **Alur kerja desain** (detail ada di [skills/anti-slop/references/design-rules.md](skills/anti-slop/references/design-rules.md)):
   1. Catat daftar layar, input, dan tombol yang diminta pengguna.
   2. Tentukan satu titik fokus utama di setiap layar.
   3. Susun tata letak dan jarak dulu sebelum memberi warna atau hiasan.
@@ -54,7 +54,7 @@ Semua penjelasan atau draf tulisan harus terdengar hidup, langsung, dan enak dib
   - Jangan mengulang kata pembuka yang sama di tiga kalimat berturut-turut.
   - Dilarang memakai pola kontras klise seperti `Bukan hanya X, melainkan Y` atau `It's not just X, it's Y`.
   - Buang pembuka basa-basi (`Tentu, berikut adalah...`, `Di era digital saat ini...`) dan paragraf penutup (`Kesimpulannya...`). Langsung jawab ke inti, lalu berhenti saat poin sudah selesai.
-- Daftar lengkap frasa terlarang Bahasa Indonesia & Inggris tersedia di [anti-slop/references/text-rules.md](anti-slop/references/text-rules.md).
+- Daftar lengkap frasa terlarang Bahasa Indonesia & Inggris tersedia di [skills/anti-slop/references/text-rules.md](skills/anti-slop/references/text-rules.md).
 
 #### 3. Anti-Slop Coding
 
@@ -67,7 +67,7 @@ Kode harus dirancang sendiri, ramping, memakai versi terbaru, dan terbukti berja
 - **Sederhanakan logika**: pecah percabangan bersarang dengan *early return*, ganti blok berulang menjadi tabel data atau fungsi kecil, dan hindari pembuatan class/abstraksi berlebihan tanpa menghilangkan fungsi yang diminta.
 - **Standar versi terbaru**: gunakan sintaks modern dan API aktif (misalnya Python 3.12+ dengan `pathlib` dan *type hints*, JS/TS modern tanpa `var`, CSS Grid/Flex modern).
 - **Wajib verifikasi nyata**: jalankan cek sintaks, *linter*, unit test, atau eksekusi program setelah edit terakhir untuk memastikan nol error dan nol bug. Jika lingkungan chat tidak memiliki terminal/eksekusi kode, beri tahu secara terbuka bagian mana yang belum bisa dijalankan.
-- **Bebas cache setelah selesai**: jalankan Python dengan `python -B` dan bersihkan `__pycache__`, `.pyc`, `.pytest_cache`, `.ruff_cache`, `.mypy_cache`, serta log sementara sebelum menutup tugas. Aturan lengkap ada di [anti-slop/references/coding-rules.md](anti-slop/references/coding-rules.md).
+- **Bebas cache setelah selesai**: jalankan Python dengan `python -B` dan bersihkan `__pycache__`, `.pyc`, `.pytest_cache`, `.ruff_cache`, `.mypy_cache`, serta log sementara sebelum menutup tugas. Aturan lengkap ada di [skills/anti-slop/references/coding-rules.md](skills/anti-slop/references/coding-rules.md).
 
 ---
 
@@ -75,20 +75,20 @@ Kode harus dirancang sendiri, ramping, memakai versi terbaru, dan terbukti berja
 
 Skill ini menyertakan dua script Python (tanpa library eksternal, cukup Python 3.10+):
 
-1. **`anti-slop/scripts/audit_text.py`**: memeriksa draf teks atau Markdown (blok kode otomatis dilewati) dari frasa AI Indonesia/Inggris, pola kontras klise, pengulangan pembuka kalimat, dan panjang kalimat yang terlalu seragam.
+1. **`skills/anti-slop/scripts/audit_text.py`**: memeriksa draf teks atau Markdown (blok kode otomatis dilewati) dari frasa AI Indonesia/Inggris, pola kontras klise, pengulangan pembuka kalimat, dan panjang kalimat yang terlalu seragam.
    ```bash
-   python -B anti-slop/scripts/audit_text.py path/ke/draf.md
+   python -B skills/anti-slop/scripts/audit_text.py path/ke/draf.md
    ```
    - Exit code `0`: lolos (`PASS: no AI-slop patterns detected.`).
    - Exit code `1`: ditemukan pelanggaran lengkap dengan nomor kalimatnya.
 
-2. **`anti-slop/scripts/clean_cache.py`**: menghapus folder dan file cache hasil pengetesan (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) tanpa menyentuh `.git`, `node_modules`, atau `.venv`.
+2. **`skills/anti-slop/scripts/clean_cache.py`**: menghapus folder dan file cache hasil pengetesan (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) tanpa menyentuh `.git`, `node_modules`, atau `.venv`.
    ```bash
    # Cek daftar cache dulu tanpa menghapus
-   python -B anti-slop/scripts/clean_cache.py . --dry-run
+   python -B skills/anti-slop/scripts/clean_cache.py . --dry-run
 
    # Hapus cache secara langsung
-   python -B anti-slop/scripts/clean_cache.py .
+   python -B skills/anti-slop/scripts/clean_cache.py .
    ```
 
 ---
@@ -96,17 +96,21 @@ Skill ini menyertakan dua script Python (tanpa library eksternal, cukup Python 3
 ### Struktur Repository
 
 ```text
-anti-slop-skill/
+antislopskill/
 ├── assets/                          # Banner & gambar preview Before/After
-├── anti-slop/                       # Folder skill standar (agentskills.io)
-│   ├── SKILL.md                     # Instruksi utama 3 pilar
-│   ├── references/
-│   │   ├── design-rules.md          # Aturan desain orisinal & cut-pass checklist
-│   │   ├── text-rules.md            # Aturan bahasa hidup & daftar kata terlarang (ID/EN)
-│   │   └── coding-rules.md          # Aturan scope lock, simplifikasi, verifikasi, & cache
-│   └── scripts/
-│       ├── audit_text.py            # Script audit pola teks AI & variasi kalimat
-│       └── clean_cache.py           # Script pembersih cache & artefak verifikasi
+├── plugin.json                      # Manifest plugin Antigravity (Always On)
+├── rules/
+│   └── AGENTS.md                    # Aturan otomatis aktif di tiap balasan plugin
+├── skills/
+│   └── anti-slop/                   # Folder skill standar (agentskills.io)
+│       ├── SKILL.md                 # Instruksi utama 3 pilar
+│       ├── references/
+│       │   ├── design-rules.md      # Aturan desain orisinal & cut-pass checklist
+│       │   ├── text-rules.md        # Aturan bahasa hidup & daftar kata terlarang (ID/EN)
+│       │   └── coding-rules.md      # Aturan scope lock, simplifikasi, verifikasi, & cache
+│       └── scripts/
+│           ├── audit_text.py        # Script audit pola teks AI & variasi kalimat
+│           └── clean_cache.py       # Script pembersih cache & artefak verifikasi
 ├── PORTABLE_SYSTEM_PROMPT.md        # Versi siap copas untuk Custom Instructions / CLAUDE.md / AGENTS.md
 ├── LICENSE                          # Lisensi MIT
 └── README.md                        # Dokumentasi bilingual (ID & EN)
@@ -117,17 +121,16 @@ anti-slop-skill/
 ### Cara Pasang di Tiap Agen AI
 
 #### 1. Antigravity
-- **Per project**: salin folder `anti-slop/` ke `.agents/skills/anti-slop/` di root project.
-- **Global (semua project)**: salin folder `anti-slop/` ke `~/.gemini/config/skills/anti-slop/`.
-- **Supaya aktif di tiap balasan**: tempel isi [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke file `AGENTS.md` atau `GEMINI.md` di root project.
+- **Sebagai Plugin Global (disarankan, otomatis menyala & tampil di menu Plugins)**: clone atau salin seluruh isi repo ini ke `~/.gemini/config/plugins/anti-slop/`.
+- **Per project**: salin folder `skills/anti-slop/` ke `.agents/skills/anti-slop/` dan `rules/AGENTS.md` ke `.agents/rules/AGENTS.md` (atau `AGENTS.md` di root project).
 
 #### 2. Claude (Claude Code & Claude.ai)
-- **Claude Code (per project)**: taruh `anti-slop/` di `.claude/skills/anti-slop/`.
-- **Claude Code (global)**: taruh `anti-slop/` di `~/.claude/skills/anti-slop/`. Untuk aturan teks dan coding yang selalu aktif di tiap giliran, salin isi [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke `CLAUDE.md`.
-- **Claude.ai (Web/Desktop)**: kompres folder `anti-slop/` menjadi `.zip`, lalu unggah lewat **Capabilities → Skills**. Untuk chat project biasa, tempel [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke **Project Instructions**.
+- **Claude Code (per project)**: taruh `skills/anti-slop/` di `.claude/skills/anti-slop/`.
+- **Claude Code (global)**: taruh `skills/anti-slop/` di `~/.claude/skills/anti-slop/`. Untuk aturan teks dan coding yang selalu aktif di tiap giliran, salin isi [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke `CLAUDE.md`.
+- **Claude.ai (Web/Desktop)**: kompres folder `skills/anti-slop/` menjadi `.zip`, lalu unggah lewat **Capabilities → Skills**. Untuk chat project biasa, tempel [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke **Project Instructions**.
 
 #### 3. GPT (Codex CLI & ChatGPT)
-- **OpenAI Codex CLI**: salin `anti-slop/` ke `.agents/skills/anti-slop/` (project) atau `~/.agents/skills/anti-slop/` (global). Bisa juga memasukkan [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke `AGENTS.md`.
+- **OpenAI Codex CLI**: salin `skills/anti-slop/` ke `.agents/skills/anti-slop/` (project) atau `~/.agents/skills/anti-slop/` (global). Bisa juga memasukkan [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke `AGENTS.md`.
 - **ChatGPT / Custom GPT**: tempel isi [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) ke **Custom Instructions** akun atau bagian **Instructions** di Custom GPT.
 
 ---
@@ -161,7 +164,7 @@ Every interface must be designed from first principles for the exact task reques
 - **Simple and calm**: think like an independent human designer. Prioritize generous whitespace, clear typography scale, and clean alignment.
 - **Restrained palette**: stick to 1 background, 1 surface, 1 primary ink, 1 muted text tone, and 1 accent color.
 - **Only what was asked**: do not add decorative pills, fake stats, unrequested hero sections, or distracting animations.
-- **Workflow** (full checklist in [anti-slop/references/design-rules.md](anti-slop/references/design-rules.md)):
+- **Workflow** (full checklist in [skills/anti-slop/references/design-rules.md](skills/anti-slop/references/design-rules.md)):
   1. List only the views, inputs, and actions the user requested.
   2. Pick one clear focal point per screen.
   3. Lock layout structure and spacing before applying visual styling.
@@ -180,7 +183,7 @@ All user-facing text should read like a real person talking directly to the read
   - Never start three consecutive sentences with the same word or bullet structure.
   - Ban contrast crutches such as `It's not just X, it's Y` or `Bukan hanya X, melainkan Y`.
   - Skip filler openers (`Certainly, here is...`) and wrap-up conclusions (`In summary...`). Start on the point and stop once it is made.
-- Full banned phrase lists (English & Indonesian) live in [anti-slop/references/text-rules.md](anti-slop/references/text-rules.md).
+- Full banned phrase lists (English & Indonesian) live in [skills/anti-slop/references/text-rules.md](skills/anti-slop/references/text-rules.md).
 
 #### 3. Anti-Slop Coding
 
@@ -193,7 +196,7 @@ Code must be reasoned out independently, kept concise, written in current idioms
 - **Simplify logic**: flatten deep nesting with early returns, collapse repeated branches into small lookup tables or helpers, and avoid speculative abstractions without losing any requested behavior.
 - **Modern versions only**: use current stable syntax and APIs (such as Python 3.12+ with `pathlib` and type hints, modern ES/TS without `var`, modern CSS Grid/Flex).
 - **Mandatory verification**: run syntax checks, type checks, linters, tests, or live execution after your final edit so you know it runs with zero bugs or errors. If your environment has no execution runtime, state honestly what was not run.
-- **Zero cache left behind**: run Python with `python -B` and delete `__pycache__`, `.pyc`, `.pytest_cache`, `.ruff_cache`, `.mypy_cache`, and temp logs before finishing. Full protocol in [anti-slop/references/coding-rules.md](anti-slop/references/coding-rules.md).
+- **Zero cache left behind**: run Python with `python -B` and delete `__pycache__`, `.pyc`, `.pytest_cache`, `.ruff_cache`, `.mypy_cache`, and temp logs before finishing. Full protocol in [skills/anti-slop/references/coding-rules.md](skills/anti-slop/references/coding-rules.md).
 
 ---
 
@@ -201,20 +204,20 @@ Code must be reasoned out independently, kept concise, written in current idioms
 
 Both scripts use Python's standard library only (Python 3.10+):
 
-1. **`anti-slop/scripts/audit_text.py`**: scans drafts or Markdown files (automatically ignoring fenced code blocks) for banned Indonesian/English AI phrases, contrast crutches, repeated sentence openers, and low burstiness.
+1. **`skills/anti-slop/scripts/audit_text.py`**: scans drafts or Markdown files (automatically ignoring fenced code blocks) for banned Indonesian/English AI phrases, contrast crutches, repeated sentence openers, and low burstiness.
    ```bash
-   python -B anti-slop/scripts/audit_text.py path/to/draft.md
+   python -B skills/anti-slop/scripts/audit_text.py path/to/draft.md
    ```
    - Exit `0`: clean (`PASS: no AI-slop patterns detected.`).
    - Exit `1`: lists every flagged sentence and rule violation.
 
-2. **`anti-slop/scripts/clean_cache.py`**: removes leftover test/verification caches (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) while skipping `.git`, `node_modules`, and `.venv`.
+2. **`skills/anti-slop/scripts/clean_cache.py`**: removes leftover test/verification caches (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) while skipping `.git`, `node_modules`, and `.venv`.
    ```bash
    # Preview targets without deleting
-   python -B anti-slop/scripts/clean_cache.py . --dry-run
+   python -B skills/anti-slop/scripts/clean_cache.py . --dry-run
 
    # Delete cache items
-   python -B anti-slop/scripts/clean_cache.py .
+   python -B skills/anti-slop/scripts/clean_cache.py .
    ```
 
 ---
@@ -222,15 +225,14 @@ Both scripts use Python's standard library only (Python 3.10+):
 ### Installation Guide
 
 #### 1. Antigravity
-- **Per project**: copy `anti-slop/` into `.agents/skills/anti-slop/` at your project root.
-- **Global**: copy `anti-slop/` into `~/.gemini/config/skills/anti-slop/`.
-- **Always-on enforcement**: paste the contents of [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) into `AGENTS.md` or `GEMINI.md`.
+- **Global Plugin (recommended, always on & visible in Plugins UI)**: clone or copy the entire repository into `~/.gemini/config/plugins/anti-slop/`.
+- **Per project**: copy `skills/anti-slop/` into `.agents/skills/anti-slop/` and `rules/AGENTS.md` into `.agents/rules/AGENTS.md` (or `AGENTS.md` at your project root).
 
 #### 2. Claude (Claude Code & Claude.ai)
-- **Claude Code (project)**: copy `anti-slop/` into `.claude/skills/anti-slop/`.
-- **Claude Code (global)**: copy `anti-slop/` into `~/.claude/skills/anti-slop/`, and add [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) to `CLAUDE.md` so prose and coding rules apply on every turn.
-- **Claude.ai (Web/Desktop)**: zip the `anti-slop/` folder and upload it under **Capabilities → Skills**, or paste [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) into **Project Instructions**.
+- **Claude Code (project)**: copy `skills/anti-slop/` into `.claude/skills/anti-slop/`.
+- **Claude Code (global)**: copy `skills/anti-slop/` into `~/.claude/skills/anti-slop/`, and add [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) to `CLAUDE.md` so prose and coding rules apply on every turn.
+- **Claude.ai (Web/Desktop)**: zip the `skills/anti-slop/` folder and upload it under **Capabilities → Skills**, or paste [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) into **Project Instructions**.
 
 #### 3. GPT (Codex CLI & ChatGPT)
-- **OpenAI Codex CLI**: copy `anti-slop/` into `.agents/skills/anti-slop/` or `~/.agents/skills/anti-slop/`, and optionally place [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) in `AGENTS.md`.
+- **OpenAI Codex CLI**: copy `skills/anti-slop/` into `.agents/skills/anti-slop/` or `~/.agents/skills/anti-slop/`, and optionally place [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) in `AGENTS.md`.
 - **ChatGPT / Custom GPT**: paste [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) into **Custom Instructions** or your Custom GPT's **Instructions** box.

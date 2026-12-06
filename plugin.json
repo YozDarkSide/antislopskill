@@ -1,0 +1,12 @@
+{
+  "name": "anti-slop",
+  "displayName": "Anti-Slop (Always On)",
+  "description": "Always-on rules and skill bundle for zero-reference UI design, natural human text, and verified minimal modern code with zero cache left behind.",
+  "author": "Alwi Mubrom (YozDarkSide)",
+  "repository": "https://github.com/YozDarkSide/antislopskill",
+  "suggestedPrompts": [
+    "Buatkan halaman web sederhana yang bersih tanpa template",
+    "Tulis penjelasan santai seperti ngobrol langsung",
+    "Buat atau perbaiki fungsi ini lalu tes dan bersihkan cache"
+  ]
+}
