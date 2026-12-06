@@ -64,6 +64,8 @@ def audit_text(text: str) -> list[str]:
     sentences = [s.strip() for s in SENTENCE_SPLIT.split(prose) if len(s.strip().split()) >= 2]
 
     for idx, sentence in enumerate(sentences, start=1):
+        if "\u2014" in sentence:
+            issues.append(f"Sentence {idx}: em-dash detected; use commas, periods, or parentheses")
         for match in BANNED_PATTERN.finditer(sentence):
             issues.append(f"Sentence {idx}: banned AI/formal phrase '{match.group(0)}'")
         for pattern in CONTRAST_CRUTCHES:

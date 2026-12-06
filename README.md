@@ -1,4 +1,4 @@
-![anti-slop.skill banner](assets/banner.png)
+![anti-slop.skill banner](assets/antislop-banner.svg)
 
 # anti-slop
 
