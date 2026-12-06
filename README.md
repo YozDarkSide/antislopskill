@@ -10,7 +10,7 @@
 
 ## Bahasa Indonesia
 
-`anti-slop` adalah paket skill lintas agen AI—untuk **Antigravity**, **Claude** (Claude Code & Claude.ai), dan **GPT** (Codex CLI & ChatGPT)—yang memaksa AI bekerja seperti desainer, penulis, dan programmer manusia beneran. Tidak ada template pasaran, tidak ada bahasa kaku khas robot, dan tidak ada kode bertele-tele yang belum dites.
+`anti-slop` adalah paket skill lintas agen AI untuk **Antigravity**, **Claude** (Claude Code & Claude.ai), dan **GPT** (Codex CLI & ChatGPT) yang memaksa AI bekerja seperti desainer, penulis, dan programmer manusia beneran. Tidak ada template pasaran, tidak ada bahasa kaku khas robot, dan tidak ada kode bertele-tele yang belum dites.
 
 ### Kenapa Skill Ini Dibuat?
 
@@ -45,7 +45,7 @@ Agen wajib membangun tampilan dari nol berdasarkan kebutuhan nyata pengguna, buk
 
 ![Preview Before After Anti-Slop Teks](assets/preview-text.png)
 
-Semua penjelasan atau draf tulisan harus terdengar hidup, langsung, dan enak dibaca oleh manusia—tetap sopan tanpa menggurui.
+Semua penjelasan atau draf tulisan harus terdengar hidup, langsung, dan enak dibaca oleh manusia, tetap sopan tanpa menggurui.
 
 - **Bahasa ngobrol yang natural**: hindari gaya birokratis atau akademis kecuali pengguna memang meminta dokumen resmi. Sesuaikan ragam bahasa dengan gaya bicara pengguna.
 - **Tulis ulang murni dari nol**: susun kalimat dengan kata-kata sendiri tanpa mengambil potongan frasa dari artikel atau dokumentasi luar, supaya tingkat kemiripan teks (*similarity*) tetap serendah mungkin (target jauh di bawah 10% pada pemeriksa seperti Turnitin).
@@ -75,14 +75,14 @@ Kode harus dirancang sendiri, ramping, memakai versi terbaru, dan terbukti berja
 
 Skill ini menyertakan dua script Python (tanpa library eksternal, cukup Python 3.10+):
 
-1. **`anti-slop/scripts/audit_text.py`** — memeriksa draf teks atau Markdown (blok kode otomatis dilewati) dari frasa AI Indonesia/Inggris, pola kontras klise, pengulangan pembuka kalimat, dan panjang kalimat yang terlalu seragam.
+1. **`anti-slop/scripts/audit_text.py`**: memeriksa draf teks atau Markdown (blok kode otomatis dilewati) dari frasa AI Indonesia/Inggris, pola kontras klise, pengulangan pembuka kalimat, dan panjang kalimat yang terlalu seragam.
    ```bash
    python -B anti-slop/scripts/audit_text.py path/ke/draf.md
    ```
    - Exit code `0`: lolos (`PASS: no AI-slop patterns detected.`).
    - Exit code `1`: ditemukan pelanggaran lengkap dengan nomor kalimatnya.
 
-2. **`anti-slop/scripts/clean_cache.py`** — menghapus folder dan file cache hasil pengetesan (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) tanpa menyentuh `.git`, `node_modules`, atau `.venv`.
+2. **`anti-slop/scripts/clean_cache.py`**: menghapus folder dan file cache hasil pengetesan (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) tanpa menyentuh `.git`, `node_modules`, atau `.venv`.
    ```bash
    # Cek daftar cache dulu tanpa menghapus
    python -B anti-slop/scripts/clean_cache.py . --dry-run
@@ -171,7 +171,7 @@ Every interface must be designed from first principles for the exact task reques
 
 ![Before After Anti-Slop Text Preview](assets/preview-text.png)
 
-All user-facing text should read like a real person talking directly to the reader—clear, warm, respectful, and never stiff.
+All user-facing text should read like a real person talking directly to the reader: clear, warm, respectful, and never stiff.
 
 - **Live conversational tone**: drop formal textbook phrasing unless the user explicitly asks for an academic or legal document. Match the user's language and register.
 - **Written fresh from scratch**: express ideas in original phrasing without lifting wording from docs or articles, keeping text similarity minimal (targeting well under 10% on similarity checkers such as Turnitin).
@@ -201,14 +201,14 @@ Code must be reasoned out independently, kept concise, written in current idioms
 
 Both scripts use Python's standard library only (Python 3.10+):
 
-1. **`anti-slop/scripts/audit_text.py`** — scans drafts or Markdown files (automatically ignoring fenced code blocks) for banned Indonesian/English AI phrases, contrast crutches, repeated sentence openers, and low burstiness.
+1. **`anti-slop/scripts/audit_text.py`**: scans drafts or Markdown files (automatically ignoring fenced code blocks) for banned Indonesian/English AI phrases, contrast crutches, repeated sentence openers, and low burstiness.
    ```bash
    python -B anti-slop/scripts/audit_text.py path/to/draft.md
    ```
    - Exit `0`: clean (`PASS: no AI-slop patterns detected.`).
    - Exit `1`: lists every flagged sentence and rule violation.
 
-2. **`anti-slop/scripts/clean_cache.py`** — removes leftover test/verification caches (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) while skipping `.git`, `node_modules`, and `.venv`.
+2. **`anti-slop/scripts/clean_cache.py`**: removes leftover test/verification caches (`__pycache__`, `*.pyc`, `*.pyo`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.parcel-cache`, `.turbo`, `.eslintcache`) while skipping `.git`, `node_modules`, and `.venv`.
    ```bash
    # Preview targets without deleting
    python -B anti-slop/scripts/clean_cache.py . --dry-run
