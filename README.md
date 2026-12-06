@@ -2,6 +2,8 @@
 
 # anti-slop
 
+Dibuat oleh **Alwi Mubrom** ([`@YozDarkSide`](https://github.com/YozDarkSide)).
+
 **Language / Bahasa:** [Bahasa Indonesia](#bahasa-indonesia) · [English](#english)
 
 ---
@@ -135,6 +137,12 @@ antislopskill/
 
 ---
 
+### Pembuat & Lisensi
+
+Dikembangkan dan dipelihara oleh **Alwi Mubrom** ([`@YozDarkSide`](https://github.com/YozDarkSide)) di bawah [Lisensi MIT](LICENSE).
+
+---
+
 <a id="english"></a>
 
 ## English
@@ -236,3 +244,9 @@ Both scripts use Python's standard library only (Python 3.10+):
 #### 3. GPT (Codex CLI & ChatGPT)
 - **OpenAI Codex CLI**: copy `skills/anti-slop/` into `.agents/skills/anti-slop/` or `~/.agents/skills/anti-slop/`, and optionally place [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) in `AGENTS.md`.
 - **ChatGPT / Custom GPT**: paste [PORTABLE_SYSTEM_PROMPT.md](PORTABLE_SYSTEM_PROMPT.md) into **Custom Instructions** or your Custom GPT's **Instructions** box.
+
+---
+
+### Author & License
+
+Created and maintained by **Alwi Mubrom** ([`@YozDarkSide`](https://github.com/YozDarkSide)) under the [MIT License](LICENSE).
