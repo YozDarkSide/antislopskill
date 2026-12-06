@@ -1,4 +1,4 @@
-![anti-slop.skill banner](assets/banner-dark.svg)
+![anti-slop.skill banner](assets/hero-dark.svg)
 
 # anti-slop
 
